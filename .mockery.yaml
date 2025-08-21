@@ -1,0 +1,19 @@
+with-expecter: true
+recursive: true
+inpackage: true
+case: underscore
+
+filename: "{{.InterfaceName | snakecase}}.go"
+mockname: "{{.InterfaceName | firstUpper}}"
+outpkg: mocks
+
+packages:
+  - dir: ./internal/domain/core
+    interfaces: [".*"]
+    config:
+      outpkg: mocks
+
+  - dir: ./internal/infrastructure
+    interfaces: [".*"]
+    config:
+      outpkg: mocks
