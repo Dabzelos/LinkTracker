@@ -1,12 +1,14 @@
 services:
   postgres:
     image: postgres:16
-    container_name: my_postgres
+    container_name: postgres
     restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: linktracker
+    networks:
+      - linktracker
     ports:
       - "5434:5432"
     volumes:
@@ -21,13 +23,40 @@ services:
       - --searchPath=/changesets
       - --changelog-file=master.xml
       - --driver=org.postgresql.Driver
-      - --url=jdbc:postgresql://my_postgres:5432/linktracker
+      - --url=jdbc:postgresql://postgres:5432/linktracker
       - --username=postgres
       - --password=postgres
       - update
       - --logLevel=debug
+    networks:
+      - linktracker
     volumes:
       - ./migrations:/changesets
 
+  scrapper:
+    container_name: scrapper
+    depends_on:
+      - postgres
+      - liquibase-migrations
+    build:
+      context: .
+      dockerfile: cmd/scrapper/Dockerfile
+    restart: always
+    networks:
+      - linktracker
+  bot:
+    container_name: bot
+    depends_on:
+      - scrapper
+    restart: always
+    build:
+      context: .
+      dockerfile: cmd/bot/Dockerfile
+    networks:
+      - linktracker
+    
 volumes:
   postgres_data:
+
+networks:
+  linktracker: {}

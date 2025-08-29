@@ -24,10 +24,7 @@ test:
 	@go tool cover -func='$(COVERAGE_FILE)' | grep ^total | tr -s '\t'
 
 .PHONY: lint
-lint: lint-golang
-
-.PHONY: lint-golang
-lint-golang:
+lint:
 	@golangci-lint run --fix ./...
 
 .PHONY: clean
