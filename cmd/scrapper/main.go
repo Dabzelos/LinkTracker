@@ -13,8 +13,8 @@ import (
 )
 
 func main() {
-	fileLogger := logger.NewFileLogger("scrapper_logs.txt")
-	cfg, err := config.LoadConfig("cmd/config/config.yaml")
+	fileLogger := logger.NewLogger()
+	cfg, err := config.LoadConfig("config.yaml")
 
 	if err != nil {
 		fileLogger.Logger().Error("Failed to load config:", slog.String("error", err.Error()))

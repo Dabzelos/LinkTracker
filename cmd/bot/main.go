@@ -9,9 +9,9 @@ import (
 )
 
 func main() {
-	fileLogger := logger.NewFileLogger("bot_logs.txt")
+	fileLogger := logger.NewLogger()
 
-	cfg, err := config.LoadConfig("cmd/config/config.yaml")
+	cfg, err := config.LoadConfig("config.yaml")
 	if err != nil {
 		fileLogger.Logger().Error("Failed to load config:", slog.String("error", err.Error()))
 

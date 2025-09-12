@@ -7,9 +7,13 @@
 ```yaml
 bot:
   token: "YOUR_BOT_TOKEN"
-  server_url: "localhost:8080"
+  server_url: "bot:8080"
 scrapper:
-  server_url: "localhost:8081"
+  server_url: "scrapper:8081"
+  num_workers: 4
+DB:
+  source: "db_source"
+  batch_size: 10
 ```
 Если при запуске что-то пойдет не так, то можно посмотреть логи. Например порты указаны неверно.
 
